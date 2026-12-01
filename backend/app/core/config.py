@@ -81,6 +81,27 @@ class Settings(BaseSettings):
     SHAREPOINT_NER_MODEL_DIR: str = "./nlp-models"
     SHAREPOINT_PARSER_TIMEOUT_SECONDS: int = 120
 
+    # Microsoft Teams Personal Assistant. This is a delegated, per-user OAuth
+    # integration and is intentionally separate from SharePoint and the
+    # outbound Teams webhook below.
+    TEAMS_ENABLED: bool = False
+    TEAMS_TENANT_ID: str = ""
+    TEAMS_CLIENT_ID: str = ""
+    TEAMS_CLIENT_SECRET: str = ""
+    TEAMS_REDIRECT_URI: str = "http://localhost:5173/api/teams/callback"
+    TEAMS_ENCRYPTION_KEY: str = ""
+    TEAMS_OPENAI_MODEL: str = ""
+    TEAMS_OPENAI_API_KEY: str = ""
+    # Optional per-request Teams attachment analysis. These limits are kept
+    # deliberately smaller than SharePoint ingestion because Teams content is
+    # fetched live with an individual user's delegated token.
+    TEAMS_ATTACHMENTS_ENABLED: bool = False
+    TEAMS_ATTACHMENTS_MAX_FILES: int = 3
+    TEAMS_ATTACHMENTS_MAX_FILE_BYTES: int = 10 * 1024 * 1024
+    TEAMS_ATTACHMENTS_MAX_PAGES: int = 20
+    TEAMS_ATTACHMENTS_MAX_TEXT_CHARS: int = 50_000
+    TEAMS_ATTACHMENTS_OCR_TIMEOUT_SECONDS: int = 60
+
     # SMTP (optional — used to email secure-transfer links)
     SMTP_HOST: str = ""
     SMTP_PORT: int = 587

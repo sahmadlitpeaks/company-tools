@@ -16,6 +16,11 @@ and now also includes:
   analysis, owner assignment, tasks, reminders, review, and audit history with
   live Microsoft access checks. See [setup and limits](docs/SHAREPOINT_INTELLIGENCE.md).
 
+- Optional Microsoft Teams Personal Assistant: a separate delegated connection
+  per Company Tools user for read-only summaries of that user's accessible
+  chats and channels, with optional user-controlled PDF, DOCX, and image
+  analysis. See [setup and security limits](docs/TEAMS_ASSISTANT.md).
+
 - A combined Tasks page for assigned work and document actions, manager views by
   member, department-filtered assignment, and queued assignment emails. See
   [task workflow and delivery setup](docs/TASKS.md).
