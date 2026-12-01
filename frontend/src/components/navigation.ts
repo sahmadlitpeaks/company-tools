@@ -35,6 +35,7 @@ import {
   Magnet,
   Mail,
   Megaphone,
+  MessageSquareText,
   Network,
   Package,
   Palette,
@@ -168,6 +169,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: "/knowledge", label: "Knowledge Base", icon: BookText, module: "knowledge", keywords: ["articles", "guides", "help"] },
       { to: "/announcements", label: "Announcements", icon: Megaphone, module: "announcements", keywords: ["news", "updates"] },
+      { to: "/teams", label: "Teams Assistant", icon: MessageSquareText, module: "teams_assistant", keywords: ["microsoft", "teams", "chats", "channels", "assistant"] },
       { to: "/ai-help", label: "AI Help", icon: Bot, module: "ai_help", keywords: ["assistant", "ask", "chat"] },
       { to: "/ideas", label: "Feedback & Ideas", icon: Lightbulb, module: "ideas", keywords: ["suggestions", "issues", "voting"] },
     ],

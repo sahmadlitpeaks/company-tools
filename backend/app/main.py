@@ -79,6 +79,7 @@ from app.api import (
     shortener,
     signatures,
     tasks,
+    teams,
     tracker,
     transfers,
     users,
@@ -156,6 +157,7 @@ app = FastAPI(
 
 
 from app.services.sharepoint.common import SharePointError
+from app.services.teams_common import TeamsError
 from starlette.responses import JSONResponse
 
 
@@ -164,10 +166,15 @@ async def sharepoint_error_handler(request: Request, error: SharePointError):
     return JSONResponse({"detail": error.code}, status_code=error.status, headers={"Cache-Control": "no-store"})
 
 
+@app.exception_handler(TeamsError)
+async def teams_error_handler(request: Request, error: TeamsError):
+    return JSONResponse({"detail": error.code}, status_code=error.status, headers={"Cache-Control": "no-store"})
+
+
 @app.middleware("http")
-async def private_sharepoint_responses(request, call_next):
+async def private_microsoft_responses(request, call_next):
     response = await call_next(request)
-    if request.url.path.startswith("/api/sharepoint"):
+    if request.url.path.startswith(("/api/sharepoint", "/api/teams")):
         response.headers["Cache-Control"] = "no-store, private"
         response.headers["Pragma"] = "no-cache"
         response.headers["Referrer-Policy"] = "no-referrer"
@@ -338,6 +345,7 @@ app.include_router(service_desk.router, prefix=api_prefix, dependencies=_mod("se
 app.include_router(knowledge.router, prefix=api_prefix, dependencies=_mod("knowledge"))
 app.include_router(sharepoint.router, prefix=api_prefix, dependencies=_mod("sharepoint_intelligence"))
 app.include_router(sharepoint_compliance.router, prefix=api_prefix, dependencies=_mod("sharepoint_intelligence"))
+app.include_router(teams.router, prefix=api_prefix, dependencies=_mod("teams_assistant"))
 app.include_router(announcements.router, prefix=api_prefix, dependencies=_mod("announcements"))
 app.include_router(people.router, prefix=api_prefix, dependencies=_mod("people_ops"))
 app.include_router(worklog.router, prefix=api_prefix, dependencies=_mod("worklog"))

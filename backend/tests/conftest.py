@@ -11,8 +11,13 @@ import os
 os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///:memory:"
 os.environ["ENVIRONMENT"] = "development"
 os.environ["SECRET_KEY"] = "test-secret-key"
+os.environ["DEFAULT_ADMIN_EMAIL"] = "admin@agholding.net"
+os.environ["DEFAULT_ADMIN_PASSWORD"] = "admin"
 os.environ["RUN_SCHEDULER"] = "false"
 os.environ["TEAMS_WEBHOOK_URL"] = ""
+os.environ["TEAMS_ENABLED"] = "false"
+os.environ["TEAMS_CLIENT_SECRET"] = ""
+os.environ["TEAMS_OPENAI_API_KEY"] = ""
 os.environ["SLACK_WEBHOOK_URL"] = ""
 # Local developer credentials must never make test fixtures send real mail.
 os.environ["SMTP_HOST"] = ""
